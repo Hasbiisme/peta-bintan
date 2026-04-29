@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Peta Digital Bintan</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <!-- ROUTING -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<!-- FILTER -->
+<div id="filterSidebar" class="filter-sidebar">
+  <h3>Filter Wisata</h3>
+
+  <select id="category">
+    <option value="">Kategori</option>
+    <option value="pantai">Pantai</option>
+    <option value="alam">Alam</option>
+  </select>
+
+  <button id="filterBtn" onclick="getRecommendations()">Cari Rekomendasi</button>
+
+  <div id="filterLock" class="filter-lock">
+    🔒 Login untuk menggunakan filter
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="resultSidebar" class="result-sidebar"></div>
+
+<!-- JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.js"></script>
+
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+</body>
+</html>
